@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lily Cosmomoon | اسألني عن بشرتك وشعرك</title>
+    <!-- استدعاء مكتبة Tailwind CSS للتصميم -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- استدعاء خطوط جوجل العربية (Tajawal) -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- تخصيص بعض الألوان والخطوط -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        pink: {
+                            50: '#fdf2f8',
+                            100: '#fce7f3',
+                            200: '#fbcfe8',
+                            300: '#f9a8d4',
+                            400: '#f472b6',
+                            500: '#ec4899',
+                            600: '#db2777',
+                            700: '#be185d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #fdf2f8; /* لون وردي فاتح جداً للخلفية */
+            background-image: radial-gradient(#fce7f3 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="text-gray-800 min-h-screen flex flex-col items-center p-4 selection:bg-pink-300 selection:text-white">
+
+    <!-- Header Section -->
+    <header class="w-full max-w-2xl mx-auto text-center pt-8 pb-6 fade-in">
+        <div class="flex flex-col items-center justify-center gap-4">
+            <!-- Logo -->
+            <div class="relative w-32 h-32 rounded-full p-2 bg-white shadow-xl border-4 border-pink-200 overflow-hidden">
+                <img src="https://i.postimg.cc/DZdBr8SK/lily.png" alt="Lily Cosmomoon Logo" class="w-full h-full object-cover rounded-full">
+            </div>
+            
+            <!-- Brand Name & Tagline -->
+            <div>
+                <h1 class="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-l from-pink-500 to-pink-700 tracking-wide mt-2">
+                    Lily Cosmomoon
+                </h1>
+                <p class="text-lg md:text-xl text-pink-600 font-medium mt-2 bg-pink-100 inline-block px-4 py-1 rounded-full shadow-sm">
+                    ✨ اسألني عن بشرتك وشعرك ✨
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="w-full max-w-2xl mx-auto flex-grow flex flex-col items-center justify-start mt-4 mb-12">
+        
+        <!-- Welcome / Start Screen -->
+        <div id="start-screen" class="glass-card w-full rounded-3xl shadow-xl p-8 text-center fade-in border-t-4 border-t-pink-400">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">أهلاً بكِ يا جميلة 🌸</h2>
+            <p class="text-gray-600 mb-8 leading-relaxed">
+                لكي نتمكن من مساعدتك بأفضل طريقة، جهزنا لكِ اختباراً صغيراً وسريعاً لمعرفة طبيعة بشرتك وشعرك، وبناءً عليه سنرشح لكِ الروتين والمنتجات المثالية لكِ!
+            </p>
+            <button onclick="startQuiz()" class="bg-gradient-to-r from-pink-500 to-pink-600 hover:from-pink-600 hover:to-pink-700 text-white text-xl font-bold py-3 px-10 rounded-full shadow-lg transform transition hover:scale-105 active:scale-95 w-full md:w-auto">
+                ابدئي الاختبار الآن 💖
+            </button>
+        </div>
+
+        <!-- Quiz Container -->
+        <div id="quiz-screen" class="glass-card w-full rounded-3xl shadow-xl p-6 md:p-8 hidden fade-in border-t-4 border-t-pink-400">
+            <div class="flex justify-between items-center mb-6">
+                <span id="question-counter" class="text-sm font-bold text-pink-500 bg-pink-100 px-3 py-1 rounded-full">السؤال 1 من 4</span>
+                <div class="w-2/3 bg-pink-100 rounded-full h-2.5">
+                    <div id="progress-bar" class="bg-pink-500 h-2.5 rounded-full transition-all duration-300" style="width: 25%"></div>
+                </div>
+            </div>
+            
+            <h3 id="question-text" class="text-2xl font-bold text-gray-800 mb-6 text-center"></h3>
+            
+            <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Options will be injected here via JavaScript -->
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="result-screen" class="glass-card w-full rounded-3xl shadow-xl p-6 md:p-8 hidden fade-in border-t-4 border-t-pink-500">
+            <div class="text-center mb-8">
+                <div class="inline-block p-4 bg-green-100 rounded-full text-green-500 mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">هذا هو روتينك المثالي! 🎉</h2>
+                <p class="text-gray-600">تم اختيار هذه التوصيات خصيصاً بناءً على إجاباتك.</p>
+            </div>
+
+            <div id="result-content" class="space-y-6">
+                <!-- Results will be injected here via JavaScript -->
+            </div>
+
+            <div class="mt-10 text-center bg-pink-50 p-6 rounded-2xl border border-pink-200">
+                <h4 class="text-xl font-bold text-pink-700 mb-3">هل ترغبين في طلب المنتجات؟</h4>
+                <p class="text-gray-600 mb-6">تفضلي بالتواصل معنا عبر الواتساب لتأكيد طلبك أو لطرح أي استفسار إضافي.</p>
+                <a href="https://wtsi.me/201124941710" target="_blank" class="inline-flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-8 rounded-full shadow-lg transform transition hover:scale-105">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+                    </svg>
+                    تواصل معنا عبر الواتساب
+                </a>
+            </div>
+            
+            <button onclick="restartQuiz()" class="mt-4 text-pink-500 hover:text-pink-700 font-bold underline text-sm w-full text-center">
+                إعادة الاختبار مرة أخرى
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full text-center py-6 text-pink-600 border-t border-pink-200 mt-auto">
+        <p class="font-medium">© 2024 Lily Cosmomoon. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Quiz Data
+        const questions = [
+            {
+                question: "1. ما هو نوع بشرتك الأساسي؟",
+                category: "skin_type",
+                options: [
+                    { text: "دهنية (تفرز زيوتاً ولامعة)", value: "oily" },
+                    { text: "جافة (مشدودة ومتقشرة أحياناً)", value: "dry" },
+                    { text: "مختلطة (دهنية في الجبهة والأنف، وجافة بالخدين)", value: "combination" },
+                    { text: "عادية (متوازنة ولا تعاني من مشاكل واضحة)", value: "normal" }
+                ]
+            },
+            {
+                question: "2. ما هي أكبر مشكلة تواجهينها في بشرتك حالياً؟",
+                category: "skin_concern",
+                options: [
+                    { text: "حبوب الشباب والرؤوس السوداء", value: "acne" },
+                    { text: "التصبغات والبقع الداكنة", value: "pigmentation" },
+                    { text: "الجفاف الشديد والبهتان", value: "dullness" },
+                    { text: "التجاعيد والخطوط الرفيعة", value: "aging" }
+                ]
+            },
+            {
+                question: "3. ما هو نوع شعرك؟",
+                category: "hair_type",
+                options: [
+                    { text: "دهني (يحتاج لغسيل متكرر)", value: "oily" },
+                    { text: "جاف ومتقصف", value: "dry" },
+                    { text: "عادي", value: "normal" }
+                ]
+            },
+            {
+                question: "4. ما هي المشكلة الأساسية التي تزعجك في شعرك؟",
+                category: "hair_concern",
+                options: [
+                    { text: "التساقط المستمر والفراغات", value: "hairloss" },
+                    { text: "الهيشان والجفاف", value: "frizz" },
+                    { text: "القشرة وحكة الفروة", value: "dandruff" },
+                    { text: "لا توجد مشاكل، فقط أحتاج للعناية", value: "care" }
+                ]
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let userAnswers = {};
+
+        // DOM Elements
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const progressBar = document.getElementById('progress-bar');
+        const questionCounter = document.getElementById('question-counter');
+        const resultContent = document.getElementById('result-content');
+
+        function startQuiz() {
+            startScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            currentQuestionIndex = 0;
+            userAnswers = {};
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const currentQuestion = questions[currentQuestionIndex];
+            questionText.textContent = currentQuestion.question;
+            
+            // Update progress
+            const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+            questionCounter.textContent = `السؤال ${currentQuestionIndex + 1} من ${questions.length}`;
+
+            // Clear previous options
+            optionsContainer.innerHTML = '';
+
+            // Add new options
+            currentQuestion.options.forEach(option => {
+                const button = document.createElement('button');
+                button.className = "w-full bg-white border-2 border-pink-100 hover:border-pink-400 hover:bg-pink-50 text-gray-700 font-semibold py-4 px-6 rounded-2xl text-right transition duration-200 shadow-sm";
+                button.textContent = option.text;
+                button.onclick = () => handleAnswer(currentQuestion.category, option.value);
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function handleAnswer(category, value) {
+            userAnswers[category] = value;
+            
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                
+                // Add tiny delay for better UX
+                optionsContainer.style.opacity = '0.5';
+                setTimeout(() => {
+                    loadQuestion();
+                    optionsContainer.style.opacity = '1';
+                }, 200);
+            } else {
+                showResults();
+            }
+        }
+
+        function getSkinRoutine() {
+            let type = userAnswers.skin_type;
+            let concern = userAnswers.skin_concern;
+            
+            let routine = { cleanser: "", toner: "", treatment: "", moisturizer: "", sunblock: "واقي شمس واسع المجال (ضروري يومياً)" };
+            let tips = [];
+
+            // Base by type
+            if (type === 'oily' || type === 'combination') {
+                routine.cleanser = "غسول رغوي أو جل يحتوي على حمض الساليسيليك.";
+                routine.moisturizer = "مرطب خفيف القوام (جل أو لوشن مائي) خالي من الزيوت.";
+            } else {
+                routine.cleanser = "غسول كريمي لطيف لا يجرد البشرة من زيوتها.";
+                routine.moisturizer = "مرطب غني يحتوي على السيراميد أو زبدة الشيا.";
+            }
+
+            // Adjust by concern
+            if (concern === 'acne') {
+                routine.treatment = "سيروم نياسيناميد أو علاج موضعي للحبوب.";
+                tips.push("تجنبي لمس الحبوب باليد نهائياً.");
+                tips.push("تأكدي من تنظيف فرش المكياج بانتظام.");
+            } else if (concern === 'pigmentation') {
+                routine.treatment = "سيروم فيتامين سي (صباحاً) أو ألفا أربوتين (مساءً).";
+                tips.push("الالتزام بواقي الشمس هو السر الأهم لعلاج التصبغات.");
+            } else if (concern === 'dullness') {
+                routine.treatment = "سيروم هيالورونيك أسيد ومقشر لطيف (أحماض الفواكه AHA) مرتين أسبوعياً.";
+                tips.push("شرب كميات كافية من الماء يومياً.");
+            } else if (concern === 'aging') {
+                routine.treatment = "سيروم ريتينول (مساءً) مع ببتيدات.";
+                tips.push("الترطيب المستمر هو مفتاح تأخير التجاعيد.");
+            }
+
+            return { routine, tips };
+        }
+
+        function getHairRoutine() {
+            let type = userAnswers.hair_type;
+            let concern = userAnswers.hair_concern;
+            
+            let routine = { shampoo: "", conditioner: "", treatment: "" };
+            let tips = [];
+
+            // Base by type
+            if (type === 'oily') {
+                routine.shampoo = "شامبو منقي للفروة، يُستخدم بانتظام.";
+                routine.conditioner = "بلسم خفيف يوضع على الأطراف فقط.";
+            } else if (type === 'dry') {
+                routine.shampoo = "شامبو مرطب خالي من السلفات القاسية.";
+                routine.conditioner = "حمام كريم عميق الترطيب مرة أسبوعياً كبديل للبلسم.";
+            } else {
+                routine.shampoo = "شامبو متوازن ولطيف.";
+                routine.conditioner = "بلسم يومي للحفاظ على الترطيب.";
+            }
+
+            // Adjust by concern
+            if (concern === 'hairloss') {
+                routine.treatment = "سيروم أو لوشن لإنبات الشعر (يحتوي على روزماري أو مينوكسيديل بعد استشارة).";
+                tips.push("تأكدي من عمل تحاليل الأنيميا وفيتامين د.");
+                tips.push("دلكي فروة رأسك يومياً لمدة 5 دقائق لتنشيط الدورة الدموية.");
+            } else if (concern === 'frizz') {
+                routine.treatment = "سيروم تصفيف يحتوي على الأرجان أو الجوجوبا يوضع على شعر مندى.";
+                tips.push("استخدمي منشفة مايكروفايبر أو تيشيرت قطني لتجفيف شعرك.");
+                tips.push("تجنبي الحرارة العالية قدر الإمكان.");
+            } else if (concern === 'dandruff') {
+                routine.treatment = "شامبو علاجي ضد القشرة (يحتوي على كيتوكونازول أو زنك).";
+                tips.push("لا تغسلي شعرك بماء شديد السخونة.");
+            } else {
+                routine.treatment = "زيت خفيف للأطراف للحماية من التقصف المسبق.";
+                tips.push("قصي أطراف شعرك بانتظام كل شهرين إلى ثلاثة.");
+            }
+
+            return { routine, tips };
+        }
+
+        function showResults() {
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+            
+            const skinData = getSkinRoutine();
+            const hairData = getHairRoutine();
+
+            // Build HTML
+            resultContent.innerHTML = `
+                <!-- Skin Section -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-pink-100">
+                    <h3 class="text-2xl font-bold text-pink-600 mb-4 flex items-center gap-2">
+                        <span>✨</span> روتين العناية بالبشرة
+                    </h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start gap-2">
+                            <span class="font-bold text-pink-500 mt-1">•</span>
+                            <div><strong class="text-gray-900">الغسول:</strong> ${skinData.routine.cleanser}</div>
+                        </li>
+                        ${skinData.routine.treatment ? `
+                        <li class="flex items-start gap-2">
+                            <span class="font-bold text-pink-500 mt-1">•</span>
+                            <div><strong class="text-gray-900">العلاج/السيروم:</strong> ${skinData.routine.treatment}</div>
+                        </li>` : ''}
+                        <li class="flex items-start gap-2">
+                            <span class="font-bold text-pink-500 mt-1">•</span>
+                            <div><strong class="text-gray-900">الترطيب:</strong> ${skinData.routine.moisturizer}</div>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="font-bold text-pink-500 mt-1">•</span>
+                            <div><strong class="text-gray-900">الحماية:</strong> ${skinData.routine.sunblock}</div>
+                        </li>
+                    </ul>
+                    
+                    <div class="mt-4 p-4 bg-pink-50 rounded-xl">
+                        <strong class="text-pink-700 block mb-2">نصيحة الخبراء:</strong>
+                        <ul class="list-disc list-inside text-sm text-gray-600 space-y-1">
+                            ${skinData.tips.map(tip => `<li>${tip}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Hair Section -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-pink-100 mt-6">
+                    <h3 class="text-2xl font-bold text-pink-600 mb-4 flex items-center gap-2">
+                        <span>🌿</span> روتين العناية بالشعر
+                    </h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start gap-2">
+                            <span class="font-bold text-pink-500 mt-1">•</span>
+                            <div><strong class="text-gray-900">الشامبو:</strong> ${hairData.routine.shampoo}</div>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="font-bold text-pink-500 mt-1">•</span>
+                            <div><strong class="text-gray-900">الترطيب:</strong> ${hairData.routine.conditioner}</div>
+                        </li>
+                        ${hairData.routine.treatment ? `
+                        <li class="flex items-start gap-2">
+                            <span class="font-bold text-pink-500 mt-1">•</span>
+                            <div><strong class="text-gray-900">العلاج الإضافي:</strong> ${hairData.routine.treatment}</div>
+                        </li>` : ''}
+                    </ul>
+
+                    <div class="mt-4 p-4 bg-pink-50 rounded-xl">
+                        <strong class="text-pink-700 block mb-2">نصيحة الخبراء:</strong>
+                        <ul class="list-disc list-inside text-sm text-gray-600 space-y-1">
+                            ${hairData.tips.map(tip => `<li>${tip}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+            
+            // Scroll to top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function restartQuiz() {
+            resultScreen.classList.add('hidden');
+            startScreen.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
